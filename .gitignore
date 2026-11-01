@@ -7,6 +7,10 @@ modelo/data_base_30f/
 # Código antiguo que ya no forma parte del pipeline
 modelo/old/
 
+# Scripts de generación de tablas y gráficos (uso interno, no forman parte de la entrega)
+modelo/src/comparar_modelos.py
+modelo/src/graficos.py
+
 # ===== Python =====
 __pycache__/
 *.py[cod]

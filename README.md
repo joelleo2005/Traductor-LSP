@@ -27,9 +27,7 @@ Traductor-LSP/
 │       ├── augmentation.py      #         Aumento de datos (ruido, escala, rotación, deformación temporal, espejo)
 │       ├── experimentos.py      # Paso 2. Pruebas de la fase de ajuste (una semilla, un cambio a la vez)
 │       ├── entrenar_conv1d.py   # Paso 3. Modelo base Conv1D: evaluación final en 5 semillas
-│       ├── entrenar_conv2d.py   # Paso 3. Modelo propuesto Conv2D (TSSI): evaluación final en 5 semillas
-│       ├── comparar_modelos.py  # Paso 4. Tabla comparativa en data/resultados.xlsx
-│       └── graficos.py          # Paso 4. Gráficos PNG en data/graficos/
+│       └── entrenar_conv2d.py   # Paso 3. Modelo propuesto Conv2D (TSSI): evaluación final en 5 semillas
 ├── backend/                # Prototipo de servidor (FastAPI) que recibe un video y devuelve la seña
 ├── app/                    # Prototipo de app Flutter que graba la seña y la envía al backend
 └── app_ondevice/           # Prototipo de app Flutter con inferencia en el propio celular (TFLite)
@@ -49,7 +47,6 @@ Traductor-LSP/
 | PyTorch | 2.7.1 + CUDA 12.8 | Se instala con `requirements.txt` |
 | MediaPipe | 0.10.14 (con `protobuf` 4.25.9) | Última versión con la API `mp.solutions.holistic` |
 | NumPy / scikit-learn / OpenCV | 2.1.3 / 1.9.0 / 4.11.0.86 | Ver `modelo/requirements.txt` |
-| matplotlib / openpyxl | 3.11.1 / 3.1.5 | Gráficos y Excel de resultados |
 | Sistema operativo | Windows 10/11 o Linux | |
 | GPU (opcional) | NVIDIA compatible con CUDA 12.8 | Sin GPU el entrenamiento corre en CPU, más lento |
 | Flutter SDK (solo apps) | Dart ≥ 3.12 | Ver `environment` en cada `pubspec.yaml` |
@@ -173,15 +170,12 @@ Ambos modelos usan las mismas semillas, por lo que se evalúan sobre las mismas 
 Archivos generados en `data/`: `resultados_<modelo>.csv`, `por_sena_<modelo>.csv`, `matriz_<modelo>.csv`,
 `historial_<modelo>.csv` y `modelo_<modelo>.pt` (pesos del modelo de la primera semilla).
 
-### Paso 4. Tabla comparativa y gráficos
-
-```bash
-python src/comparar_modelos.py
-python src/graficos.py
-```
-
-- `data/resultados.xlsx`: resumen, resultados por semilla, métricas por seña, matrices de confusión e historial.
-- `data/graficos/*.png`: accuracy y F1, F1 por seña, matrices de confusión, curvas de aprendizaje y costo computacional.
+| Archivo | Contenido |
+|---|---|
+| `resultados_<modelo>.csv` | Accuracy, F1 macro, parámetros, tamaño y tiempo de inferencia de cada semilla |
+| `por_sena_<modelo>.csv` | Precisión, recall y F1 de cada seña en cada semilla |
+| `matriz_<modelo>.csv` | Matriz de confusión (suma de las semillas) |
+| `historial_<modelo>.csv` | Pérdida y accuracy de entrenamiento y validación por época |
 
 > Una ejecución nueva **reemplaza** los archivos anteriores con el mismo nombre en `data/`.
 
@@ -239,8 +233,6 @@ python src/entrenar_conv2d.py --semillas 1
 # Replicar la evaluación final completa de ambos modelos
 python src/entrenar_conv1d.py --semillas 1 2 3 4 5
 python src/entrenar_conv2d.py --semillas 1 2 3 4 5
-python src/comparar_modelos.py
-python src/graficos.py
 
 # Medir el efecto del espejo: la misma evaluación sin aumento con espejo
 python src/entrenar_conv2d.py --espejo 0 --sufijo _sin_espejo
@@ -312,4 +304,3 @@ flutter run
 | `FileNotFoundError: ... X.npy` | Ejecutar primero `src/procesar_todo.py`, o copiar `X.npy` y `y.npy` en `modelo/data/`. |
 | `ModuleNotFoundError: No module named 'comun'` | Ejecutar los comandos desde la carpeta `modelo/` con el entorno activado. |
 | `torch.cuda.is_available()` devuelve `False` teniendo GPU | Actualizar el controlador de NVIDIA a uno compatible con CUDA 12.8. |
-| `OSError` al guardar un gráfico | Cerrar la imagen PNG si está abierta en otro programa y volver a ejecutar `graficos.py`. |

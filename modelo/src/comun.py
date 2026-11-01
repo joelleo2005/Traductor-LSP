@@ -336,7 +336,7 @@ def ejecutar(nombre, construir_modelo, preparar_entrada):
         print(f"\nTamaño: {r['kb']:.0f} KB (float32)  |  inferencia ≈ {r['ms']:.2f} ms por seña (CPU)")
         resultados.append(r)
 
-    # ---- resumen + CSV (los lee comparar_modelos.py)
+    # ---- resumen + CSV con los resultados de cada semilla (en data/)
     a = np.array([r["acc"] for r in resultados]) * 100
     f = np.array([r["f1"] for r in resultados]) * 100
     print("\n" + "=" * 70 + f"\n RESUMEN {nombre.upper()} ({len(resultados)} semilla(s), prueba)\n" + "=" * 70)
