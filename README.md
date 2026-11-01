@@ -28,9 +28,7 @@ Traductor-LSP/
 │       ├── experimentos.py      # Paso 2. Pruebas de la fase de ajuste (una semilla, un cambio a la vez)
 │       ├── entrenar_conv1d.py   # Paso 3. Modelo base Conv1D: evaluación final en 5 semillas
 │       └── entrenar_conv2d.py   # Paso 3. Modelo propuesto Conv2D (TSSI): evaluación final en 5 semillas
-├── backend/                # Prototipo de servidor (FastAPI) que recibe un video y devuelve la seña
-├── app/                    # Prototipo de app Flutter que graba la seña y la envía al backend
-└── app_ondevice/           # Prototipo de app Flutter con inferencia en el propio celular (TFLite)
+└── app/                    # Prototipo de la aplicación móvil Flutter (captura de la seña con la cámara)
 ```
 
 > El archivo `.zip` del código fuente **no incluye** entornos virtuales (`.venv/`), dependencias compiladas
@@ -49,7 +47,7 @@ Traductor-LSP/
 | NumPy / scikit-learn / OpenCV | 2.1.3 / 1.9.0 / 4.11.0.86 | Ver `modelo/requirements.txt` |
 | Sistema operativo | Windows 10/11 o Linux | |
 | GPU (opcional) | NVIDIA compatible con CUDA 12.8 | Sin GPU el entrenamiento corre en CPU, más lento |
-| Flutter SDK (solo apps) | Dart ≥ 3.12 | Ver `environment` en cada `pubspec.yaml` |
+| Flutter SDK (solo la app) | Dart ≥ 3.12 | Ver `environment` en `app/pubspec.yaml` |
 
 Equipo con el que se obtuvieron los resultados reportados: Windows 11, Intel Core i7-14700K, 32 GB de RAM y NVIDIA GeForce RTX 5080.
 Se necesitan unos 3 GB libres para el entorno virtual, más el espacio de los videos.
@@ -263,33 +261,14 @@ pueden variar ligeramente. Los tiempos de inferencia dependen del procesador.
 
 ---
 
-## 7. Prototipos de backend y aplicaciones móviles
+## 7. Aplicación móvil (prototipo)
 
-Estas carpetas contienen los prototipos de integración. Usan un modelo TFLite de una versión anterior del pipeline
-(30 fotogramas y otro conjunto de 10 señas, ver `clases.txt`), todavía no actualizado a los modelos PyTorch finales.
-
-**Backend (`backend/`)**, en un entorno virtual separado:
-
-```bash
-cd backend
-pip install fastapi uvicorn python-multipart ai-edge-litert mediapipe==0.10.14 protobuf==4.25.9 opencv-python numpy
-uvicorn servidor:app --host 0.0.0.0 --port 8000
-```
-
-`POST /predecir` recibe un video (campo `video`) y devuelve la seña reconocida y su confianza.
-
-**App con servidor (`app/`)**: cambiar la IP en la constante `SERVIDOR` de `lib/main.dart` por la del equipo que ejecuta el backend y luego:
+La carpeta `app/` contiene el prototipo de la interfaz móvil en Flutter, que permite grabar la seña con la cámara del
+celular. La integración con los modelos finales entrenados con PyTorch está pendiente, por lo que la app todavía no
+realiza la clasificación. Para ejecutarla con un celular conectado o un emulador:
 
 ```bash
 cd app
-flutter pub get
-flutter run
-```
-
-**App con inferencia en el celular (`app_ondevice/`)**: no necesita servidor; usa `assets/modelo_lsp.tflite`.
-
-```bash
-cd app_ondevice
 flutter pub get
 flutter run
 ```
