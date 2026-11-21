@@ -3,6 +3,10 @@ modelo/data/*
 !modelo/data/.gitkeep
 modelo/src/data/
 modelo/data_base_30f/
+modelo/data2/*
+!modelo/data2/.gitkeep
+modelo/mejoras/pesos/
+modelo/mejoras/log.tsv
 
 # Código antiguo que ya no forma parte del pipeline
 modelo/old/
