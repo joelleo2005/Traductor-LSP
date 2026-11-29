@@ -294,26 +294,22 @@ def ejecutar(nombre, construir_modelo, preparar_entrada):
 
     Opciones para pruebas adicionales sin tocar CONFIG (los resultados se guardan con --sufijo para no
     reemplazar los de la configuración final):
-        --interpolar      rellena las manos no detectadas
         --espejo 0.5      refleja la mitad de las copias aumentadas
         --l2 0.001        cambia la regularización L2
     """
     ap = argparse.ArgumentParser()
     ap.add_argument("--semillas", type=int, nargs="+", default=[1, 2, 3, 4, 5])
-    ap.add_argument("--interpolar", action="store_true")
     ap.add_argument("--espejo", type=float)
     ap.add_argument("--l2", type=float)
     ap.add_argument("--sufijo", default="")
     args = ap.parse_args()
     cfg = {}
-    if args.interpolar:
-        cfg["interpolar_manos"] = True
     if args.espejo is not None:
         cfg["espejo"] = args.espejo
     if args.l2 is not None:
         cfg["reg_l2"] = args.l2
     if cfg and not args.sufijo:
-        ap.error("con --interpolar, --espejo o --l2 hay que indicar --sufijo (p. ej. --sufijo _interp) "
+        ap.error("con --espejo o --l2 hay que indicar --sufijo (p. ej. --sufijo _sin_espejo) "
                  "para no reemplazar los resultados de la configuración final")
     cfg_total = {**CONFIG, **cfg}
     nombre_salida = nombre + args.sufijo

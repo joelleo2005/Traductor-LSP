@@ -3,17 +3,11 @@ modelo/data/*
 !modelo/data/.gitkeep
 modelo/src/data/
 modelo/data_base_30f/
-modelo/data2/*
-!modelo/data2/.gitkeep
-modelo/mejoras/pesos/
-modelo/mejoras/log.tsv
-
-# Código antiguo que ya no forma parte del pipeline
-modelo/old/
 
 # Scripts de generación de tablas y gráficos (uso interno, no forman parte de la entrega)
 modelo/src/comparar_modelos.py
 modelo/src/graficos.py
+modelo/src/analisis_errores.py
 
 # ===== Python =====
 __pycache__/
